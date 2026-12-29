@@ -1,0 +1,82 @@
+{
+  "README.md": {
+    "sha256": "864ce06f4a4b7a208e2b77723f1f780bf6f77f81ecb1403ab961c22290ed5b36",
+    "bytes": 1038
+  },
+  "index.html": {
+    "sha256": "570d5e1389649037189abc65f4e672a4418630ce2f3051a1877325d3804864f3",
+    "bytes": 1233
+  },
+  "other-crate/README.md": {
+    "sha256": "5f5744c367219671bd4d796436d3f89260c64d4a2b0636b86777563711b9d9f7",
+    "bytes": 1406
+  },
+  "other-crate/build.py": {
+    "sha256": "b418d377934c58820903096a593350593994952e044e5a0036415dd2db3786a5",
+    "bytes": 273
+  },
+  "other-crate/desk.html": {
+    "sha256": "95d600aecf6e124c902428abd1d60efe4dfd02d914c3c2beaa917a8f142b034f",
+    "bytes": 9033
+  },
+  "other-crate/model.js": {
+    "sha256": "19c074b984bf95f1872f1cc03d5e1312385812f6352b10e46043fe90dc94dccb",
+    "bytes": 1785
+  },
+  "other-crate/oracle.json": {
+    "sha256": "26d4a78ca15f88a363e714ca26c1dcf1c68f95bb7ac35fd9582c85065c9678c9",
+    "bytes": 321248
+  },
+  "other-crate/oracle.py": {
+    "sha256": "34912630d50a62cf0f91536099eccfb52d30976e18e4c3ad8566b773878d2b55",
+    "bytes": 1291
+  },
+  "other-crate/template.html": {
+    "sha256": "0393e69db67c99e984310dcd09f01812c6e7c3d8a0f08c5a9866952372999ba1",
+    "bytes": 4341
+  },
+  "other-crate/test.js": {
+    "sha256": "312a2b16272116028a41ab69fd780d47b589bf8e877107f6ea2ec2e54822f484",
+    "bytes": 3043
+  },
+  "other-crate/ui.js": {
+    "sha256": "39b49403a9365af9bae9247bbf57667720964040746f3e5e8d273cead1b58c27",
+    "bytes": 2926
+  },
+  "unfair-stamp-trial/README.md": {
+    "sha256": "082c77b9e86ae3d37f68374f2b425827a61bd0e05dd17fb1cb73b2e1736cd7df",
+    "bytes": 1661
+  },
+  "unfair-stamp-trial/build.py": {
+    "sha256": "717eafb2c94db392dfb3778aa1228f3877b66efef256134c181c95d412dce715",
+    "bytes": 255
+  },
+  "unfair-stamp-trial/desk.html": {
+    "sha256": "37aaaa7c2c4441d242b65f68231a12f215c26527ac4017dc3977acf9ebdf2286",
+    "bytes": 9485
+  },
+  "unfair-stamp-trial/model.js": {
+    "sha256": "d393fe67ea9190edd68f18288a9d7f73bc5650ebf87decb65c0b58838cfe28d4",
+    "bytes": 527
+  },
+  "unfair-stamp-trial/oracle.json": {
+    "sha256": "702d44d81fbe66cbc4f9437fc9c53c09d19ce9c7cbbb3a4bf562a35f520dc9df",
+    "bytes": 19175
+  },
+  "unfair-stamp-trial/oracle.py": {
+    "sha256": "7133c2508dc7fa91d8e2d8b0ad96ea97c6a1557c1073743414c9feb64cad0f58",
+    "bytes": 938
+  },
+  "unfair-stamp-trial/template.html": {
+    "sha256": "e630988aa173ceecf041ceb7947130757aea18a8b0b721057ab1456afd31d555",
+    "bytes": 5753
+  },
+  "unfair-stamp-trial/test.js": {
+    "sha256": "e0e17f31d7728b4e94b24579bdae0f886a66076e474b4cbdc10358a8cb49c820",
+    "bytes": 3747
+  },
+  "unfair-stamp-trial/ui.js": {
+    "sha256": "b84da6e6fa53c74ca182efbd4c448be008bbaa69255335fde0aa94ce9140e2ef",
+    "bytes": 3224
+  }
+}

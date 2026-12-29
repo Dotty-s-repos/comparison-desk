@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Other Crate</title><style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;--bg:#191e30;--card:#262e44;--ink:#f7eed9;--soft:#c5cde2;--amber:#ffcc80;--teal:#a4e1d2}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg)}main{max-width:1000px;margin:auto;padding:24px}h1{font:700 clamp(2.1rem,7vw,4rem)/1 Georgia,serif;margin:.3em 0}h2{font:700 1.5rem Georgia,serif;margin:.2em 0 .7em}.k{color:var(--amber);font-weight:bold;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem}.card{background:var(--card);border:1px solid #4d5874;border-radius:14px;padding:18px;margin:16px 0}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}.item{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;border:1px solid #5f6a85;padding:11px;border-radius:10px;cursor:pointer}.item:has(input:checked){border-color:var(--amber);background:#343e53}.item input{accent-color:var(--amber);width:22px;height:22px}.item p{font-size:.86rem;margin:3px 0 0;color:var(--soft)}.item b{text-align:right;font-size:.87rem;white-space:nowrap}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row button{border:1px solid #697894;background:#36445c;color:var(--ink);font:inherit;border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:3px}.range{width:100%;min-height:35px;accent-color:var(--amber)}.stat{font-size:1.25rem;font-weight:700}.warn{color:#ffb3a9}.good{color:var(--teal)}.muted{color:var(--soft);font-size:.88rem}.bundles{display:flex;flex-direction:column;gap:6px}.bundle{border:1px solid #4d5874;border-radius:8px;padding:8px 10px}.bundle strong{color:var(--teal)}.selected{border-color:var(--amber)}.table{overflow:auto;max-height:320px}table{border-collapse:collapse;width:100%;font-size:.85rem}th,td{text-align:left;padding:7px;border-bottom:1px solid #4d5874}th{position:sticky;top:0;background:#29354c}.over{color:var(--soft)}.badge{font-size:.78rem;color:var(--amber)}[hidden]{display:none!important}
+</style></head><body><main><div class="k">Tiny theater · prop dispatch</div><h1>The Other Crate</h1><p>Tonight's pond play has room for only a few props. Each prop costs tokens and earns imaginary stage points. Choose a crate, then compare it with the best other crate you could have packed.</p><p class="muted">Fictional additive scores, not real budgeting or policy advice. A bundle is a set of props; swapping can keep some props and replace others.</p>
+<section class="card"><h2>Your crate</h2><label for="cap">Token limit: <output id="capOut">10</output></label><input id="cap" class="range" type="range" min="0" max="25" step="1" value="10"><div id="items" class="cols"></div><div class="row" style="margin-top:12px"><button id="empty">Empty crate</button><button id="tie">Two possible stars</button><button id="miss">Almost best</button><button id="reveal" aria-pressed="false">Reveal alternatives</button></div><p id="total" class="stat" aria-live="polite"></p><div id="prediction"><strong>Before you reveal:</strong> Is there a better whole bundle, a tied bundle, or neither?</div></section>
+<section class="card" id="answer" hidden><h2>What you gave up</h2><p id="summary" class="stat"></p><p id="loss"></p><div class="cols"><div><h3>Best distinct feasible bundle(s)</h3><div id="alternatives" class="bundles"></div></div><div><h3>Best extra single prop</h3><p id="single"></p><p class="muted">This only considers adding one prop without replacing anything. It is not necessarily the best alternative overall.</p></div></div><p class="muted">If your current bundle is feasible, the gap to the maximum is the points forgone relative to an optimal choice. The best distinct alternative may tie. If the crate is over budget, no regret value is reported.</p></section>
+<section class="card" id="allPanel" hidden><h2>Every possible crate</h2><p id="count"></p><div class="table"><table><thead><tr><th>Bundle</th><th>Cost</th><th>Points</th><th>State</th></tr></thead><tbody id="tableBody"></tbody></table></div></section></main><script>"use strict";
+const Crate=(()=>{
+ const items=[{name:"Moon lantern",cost:6,score:9,why:"Lights the painted sky."},{name:"Rain curtain",cost:6,score:9,why:"Makes the rain visible."},{name:"Painted reeds",cost:4,score:6,why:"Frames the pond."},{name:"Paper boats",cost:4,score:6,why:"Fills the water scene."},{name:"Wind ribbon",cost:3,score:5,why:"Shows the breeze."},{name:"Door bell",cost:2,score:2,why:"Marks the scene change."}];
+ function sums(mask){if(!Number.isInteger(mask)||mask<0||mask>=2**items.length)throw RangeError("Invalid crate");let cost=0,score=0;for(let i=0;i<items.length;i++)if(mask&(1<<i)){cost+=items[i].cost;score+=items[i].score}return {mask,cost,score}}
+ const all=Array.from({length:2**items.length},(_,i)=>sums(i));
+ function inspect(cap,mask){
+  if(!Number.isInteger(cap)||cap<0||cap>25)throw RangeError("Invalid budget");
+  const selected=sums(mask),valid=selected.cost<=cap;
+  const feasible=all.filter(x=>x.cost<=cap);
+  const maximum=Math.max(...feasible.map(x=>x.score));
+  const best=feasible.filter(x=>x.score===maximum).map(x=>x.mask);
+  const others=feasible.filter(x=>x.mask!==mask);
+  const alternativeScore=others.length?Math.max(...others.map(x=>x.score)):null;
+  const alternatives=others.filter(x=>x.score===alternativeScore).map(x=>x.mask);
+  const single=items.map((x,i)=>({...x,i})).filter(x=>!(mask&(1<<x.i))&&(valid&&x.cost<=cap-selected.cost)).sort((a,b)=>b.score-a.score||a.i-b.i);
+  const addScore=single.length?single[0].score:null;
+  return {selected,valid,feasible:feasible.length,maximum,best,alternativeScore,alternatives,regret:valid?maximum-selected.score:null,addScore,additions:single.filter(x=>x.score===addScore).map(x=>x.i)};
+ }
+ return {items,sums,inspect,all};
+})();if(typeof module!=="undefined")module.exports=Crate;
+</script><script>"use strict";const $=id=>document.getElementById(id);let mask=5,revealed=false;
+const names=m=>Crate.items.filter((x,i)=>m&(1<<i)).map(x=>x.name).join(" + ")||"Empty crate";
+$("items").innerHTML=Crate.items.map((x,i)=>'<label class="item"><input type="checkbox" id="prop'+i+'"><span><strong>'+x.name+'</strong><p>'+x.why+'</p></span><b>'+x.cost+' tokens<br>'+x.score+' points</b></label>').join("");
+function render(){
+ const cap=+$("cap").value,r=Crate.inspect(cap,mask),s=r.selected;
+ $("capOut").textContent=cap;
+ Crate.items.forEach((_,i)=>$("prop"+i).checked=!!(mask&(1<<i)));
+ $("total").textContent=s.cost+" / "+cap+" tokens · "+s.score+" points · "+(r.valid?"fits":"over budget");
+ $("total").className="stat "+(r.valid?"good":"warn");
+ $("reveal").setAttribute("aria-pressed",String(revealed));$("reveal").textContent=revealed?"Hide alternatives":"Reveal alternatives";
+ $("prediction").hidden=revealed;$("answer").hidden=!revealed;$("allPanel").hidden=!revealed;
+ if(!revealed){for(const id of ["summary","loss","alternatives","single","count","tableBody"])$(id).textContent="";return}
+ $("summary").textContent=r.alternativeScore===null?"No other feasible crate.":"Best other bundle: "+r.alternativeScore+" points";
+ $("loss").textContent=!r.valid?"Your chosen crate does not fit, so comparison to a feasible choice is not a regret calculation.":"Maximum "+r.maximum+" points. Gap to maximum: "+r.regret+" points. "+(r.best.length>1?r.best.length+" equally best bundles.":"One best bundle.");
+ $("alternatives").innerHTML=r.alternatives.map(m=>{const a=Crate.sums(m);return '<div class="bundle"><strong>'+names(m)+'</strong><br>'+a.cost+' tokens · '+a.score+' points</div>'}).join("")||'<p>None.</p>';
+ $("single").textContent=!r.valid?"Not applicable (over budget).":r.additions.length?r.additions.map(i=>Crate.items[i].name).join(" or ")+" · +"+r.addScore+" points":"No single prop fits in the unused tokens.";
+ $("count").textContent=r.feasible+" of 64 bundles fit the token limit. "+r.best.length+" attain "+r.maximum+" points.";
+ $("tableBody").innerHTML=[...Crate.all].sort((a,b)=>b.score-a.score||a.cost-b.cost||a.mask-b.mask).map(x=>'<tr class="'+(x.mask===mask?'selected':x.cost>cap?'over':'')+'"><td>'+names(x.mask)+'</td><td>'+x.cost+'</td><td>'+x.score+'</td><td>'+(x.cost>cap?'Over budget':r.best.includes(x.mask)?'Best':'Fits')+(x.mask===mask?' · Your crate':'')+'</td></tr>').join("");
+}
+function choose(m,cap){if(cap!==undefined)$("cap").value=cap;mask=m;revealed=false;render()}
+Crate.items.forEach((_,i)=>$("prop"+i).addEventListener("change",()=>{mask^=1<<i;revealed=false;render()}));
+$("cap").addEventListener("input",()=>{revealed=false;render()});
+$("empty").addEventListener("click",()=>choose(0));$("tie").addEventListener("click",()=>choose(5,10));$("miss").addEventListener("click",()=>choose(17,10));$("reveal").addEventListener("click",()=>{revealed=!revealed;render()});render();
+</script></body></html>
