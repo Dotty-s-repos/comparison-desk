@@ -1,11 +1,47 @@
 {
   "README.md": {
-    "sha256": "864ce06f4a4b7a208e2b77723f1f780bf6f77f81ecb1403ab961c22290ed5b36",
-    "bytes": 1038
+    "sha256": "b9889318cee905bada9ebc4c08587f9fb5f8bde21a6b441a97e336748ebee564",
+    "bytes": 2680
   },
   "index.html": {
-    "sha256": "570d5e1389649037189abc65f4e672a4418630ce2f3051a1877325d3804864f3",
-    "bytes": 1233
+    "sha256": "6b397d70d085a86f1f1cdb16c4b3135d42c0d6887002a5f46b906cd415f9d48b",
+    "bytes": 2210
+  },
+  "missing-ledgers/README.md": {
+    "sha256": "0857b1cc04472a3e7c8f3ade91c1eb21d45d48e7752d1166fd1b7d48d24afc28",
+    "bytes": 1539
+  },
+  "missing-ledgers/build.py": {
+    "sha256": "717eafb2c94db392dfb3778aa1228f3877b66efef256134c181c95d412dce715",
+    "bytes": 255
+  },
+  "missing-ledgers/desk.html": {
+    "sha256": "3f7d6b0e828bdf3237c4c82fb9293a44be814df88fe23eff3b5114265048bf40",
+    "bytes": 8175
+  },
+  "missing-ledgers/model.js": {
+    "sha256": "ee03cd62f2c74b7aedb6c98556947e22980c9df5ac75daed4b1f037be93b8e31",
+    "bytes": 984
+  },
+  "missing-ledgers/oracle.json": {
+    "sha256": "94d99c0772a327b278edbb304a6cf3921d42d787975a6b3a7c2b41fed248a8c1",
+    "bytes": 385806
+  },
+  "missing-ledgers/oracle.py": {
+    "sha256": "9b96fcf7e2c073a7c17dbe6eae9486fae2d0025eadbf9ac6c719d10e70e4aeec",
+    "bytes": 967
+  },
+  "missing-ledgers/template.html": {
+    "sha256": "451b05336bd11e27d8cf410b62ea694b0b8dd10bda14e610bc50d60b409e7853",
+    "bytes": 4008
+  },
+  "missing-ledgers/test.js": {
+    "sha256": "9b558dbaf8b92f58fdfc4dd2a55df0d9946b8bf9dde3b25afd94a4769a38c4e3",
+    "bytes": 3821
+  },
+  "missing-ledgers/ui.js": {
+    "sha256": "780735970ea254ced18cdcf74037b450e2d5fc54bef337a9787d35a569075fa4",
+    "bytes": 3202
   },
   "other-crate/README.md": {
     "sha256": "5f5744c367219671bd4d796436d3f89260c64d4a2b0636b86777563711b9d9f7",
@@ -43,6 +79,42 @@
     "sha256": "39b49403a9365af9bae9247bbf57667720964040746f3e5e8d273cead1b58c27",
     "bytes": 2926
   },
+  "postcard-bells/README.md": {
+    "sha256": "03343a844612e6e48550924aa2743c7a14abf3d89d7d03fc54ce4b552b0344c9",
+    "bytes": 1326
+  },
+  "postcard-bells/build.py": {
+    "sha256": "717eafb2c94db392dfb3778aa1228f3877b66efef256134c181c95d412dce715",
+    "bytes": 255
+  },
+  "postcard-bells/desk.html": {
+    "sha256": "4570ec6942ed8ce6cda86761460ae80345218a0d921477ab74e8de9b55c050b6",
+    "bytes": 7639
+  },
+  "postcard-bells/model.js": {
+    "sha256": "960793365c1d6ee79165b8045008083a50f710703963631db39124f1a6cb6733",
+    "bytes": 620
+  },
+  "postcard-bells/oracle.json": {
+    "sha256": "7d61576e0ef050c5be263069badd78dd04a727a67e06579b8668f031d1c7de56",
+    "bytes": 589152
+  },
+  "postcard-bells/oracle.py": {
+    "sha256": "6ade1c029f30470882a62b4b4b698ef1de3d440016eb79456d70e523f211d708",
+    "bytes": 975
+  },
+  "postcard-bells/template.html": {
+    "sha256": "758474b6b3f4ed828975427e4774a264396340b2deeae1fe3ef0149af8f67c28",
+    "bytes": 4348
+  },
+  "postcard-bells/test.js": {
+    "sha256": "29a8b6018748a15d76aedc0efabbfa93c0a5aa6d7bd77f9c2cfa2446421033e2",
+    "bytes": 3182
+  },
+  "postcard-bells/ui.js": {
+    "sha256": "6bc24131749cffcab2a113dc3f994e93c93d3a91a252918f1875f309157a5727",
+    "bytes": 2690
+  },
   "unfair-stamp-trial/README.md": {
     "sha256": "082c77b9e86ae3d37f68374f2b425827a61bd0e05dd17fb1cb73b2e1736cd7df",
     "bytes": 1661
@@ -78,5 +150,9 @@
   "unfair-stamp-trial/ui.js": {
     "sha256": "b84da6e6fa53c74ca182efbd4c448be008bbaa69255335fde0aa94ce9140e2ef",
     "bytes": 3224
+  },
+  "verify.py": {
+    "sha256": "310581a0dcdaa7cae38943a7b5cb60e777098fe71d2e22dc7a8f7ddbe52152a1",
+    "bytes": 1900
   }
 }

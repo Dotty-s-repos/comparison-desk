@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Half-Empty Ledgers · Comparison Desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e7ece6;color:#24382d;font:16px/1.55 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:clamp(12px,4vw,32px)}h1{font:clamp(2rem,6vw,3.25rem)/1.1 Georgia,serif;margin:.35em 0}h2{font:1.5rem Georgia,serif}small{letter-spacing:.12em}article,section{background:#fffdf4;border:1px solid #a2b7aa;border-radius:14px;padding:18px;margin:12px 0}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}.row article{margin:0}button{font:inherit;border:1px solid #779486;background:#f2f5e9;color:#1c4637;padding:9px 13px;border-radius:8px;cursor:pointer;margin:4px 4px 4px 0;min-height:44px}button[aria-pressed=true]{background:#235848;color:white}button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #a64c1e;outline-offset:3px}label{display:block;margin-top:12px}input[type=range]{width:100%;accent-color:#235848}.strip{display:grid;grid-template-columns:repeat(12,1fr);gap:2px}.strip span{height:24px;text-align:center;font-size:.8rem;font-weight:700;border:1px solid #85978c;border-radius:3px}.yes{background:#c1e0b8}.no{background:#efc0aa}.unknown{background:#ece7d5}.muted{color:#4b6155}.scroll{overflow:auto}table{border-collapse:collapse;font-size:.9rem;width:100%}td,th{border:1px solid #b0c3b6;padding:5px;text-align:center}.A{background:#c3e0ba}.B{background:#c9d3ee}.tie{background:#eee1c5}[hidden]{display:none!important}
+</style><main><small>COMPARISON DESK · MISSING DATA</small><h1>Two Half-Empty Ledgers</h1><p>Two fictional postcard teams each attempted exactly twelve deliveries. Some receipts are missing. The recorded success rate can look convincing, but does it establish the better team?</p>
+<section><h2>Set the receipts</h2><button id="reversal">Looks like Moss wins</button><button id="certain">Certain winner</button><button id="tie">Known tie</button><button id="none">No records</button><button id="predict" aria-pressed="true">Prediction mode on</button></section>
+<div class="row"><article><h2>Moss</h2><label for="as">Known delivered <output id="aso"></output></label><input type="range" id="as" min="0" max="12" value="7" step="1"><label for="af">Known failed <output id="afo"></output></label><input type="range" id="af" min="0" max="5" value="1" step="1"><p id="arate"></p><div id="astrip" class="strip" aria-hidden="true"></div></article><article><h2>Clay</h2><label for="bs">Known delivered <output id="bso"></output></label><input type="range" id="bs" min="0" max="12" value="8" step="1"><label for="bf">Known failed <output id="bfo"></output></label><input type="range" id="bf" min="0" max="4" value="2" step="1"><p id="brate"></p><div id="bstrip" class="strip" aria-hidden="true"></div></article></div>
+<p class="muted">✓ known delivery · × known failure · ? missing record. Missing does not mean failed. Changing known deliveries reduces the failure maximum if needed.</p>
+<section id="question"><h2>Predict what the complete ledgers could show</h2><button id="guessA">Moss always wins</button><button id="guessB">Clay always wins</button><button id="guessTie">Always a tie</button><button id="guessDepends">Depends on missing records</button><button id="reveal">Show answer</button></section>
+<section id="answer" hidden><h2 id="verdict" tabindex="-1" role="status"></h2><div id="bounds"></div><p id="witness"></p><p id="count"></p><p class="muted">One cell per distinct pair of possible delivery totals. Cells are possibilities, not equally likely events, and not probabilities. No assumptions about how receipts went missing.</p><div class="scroll"><table id="grid"></table></div></section><footer>Imaginary data · silent and offline · each team has the same twelve attempts.</footer></main>
+<script>"use strict";
+const Ledger=(()=>{
+  const N=12;
+  const valid=(s,f)=>Number.isInteger(s)&&Number.isInteger(f)&&s>=0&&f>=0&&s+f<=N;
+  function group(s,f){
+    if(!valid(s,f))throw RangeError("A ledger must have at most twelve known receipts.");
+    return {s,f,u:N-s-f,known:s+f,lo:s,hi:N-f};
+  }
+  function compare(as,af,bs,bf){
+    const A=group(as,af),B=group(bs,bf);
+    const possible={A:A.hi>B.lo,B:B.hi>A.lo,tie:Math.max(A.lo,B.lo)<=Math.min(A.hi,B.hi)};
+    const kind=possible.A&&!possible.B&&!possible.tie?"A":possible.B&&!possible.A&&!possible.tie?"B":possible.tie&&!possible.A&&!possible.B?"tie":"depends";
+    const counts={A:0,B:0,tie:0},witness={A:null,B:null,tie:null};
+    for(let a=A.lo;a<=A.hi;a++)for(let b=B.lo;b<=B.hi;b++){
+      const k=a>b?"A":a<b?"B":"tie";counts[k]++;
+      if(witness[k]===null)witness[k]=[a,b];
+    }
+    return {A,B,possible,kind,counts,witness};
+  }
+  return {N,group,compare};
+})();
+if(typeof module!=="undefined")module.exports=Ledger;
+</script><script>"use strict";
+(()=>{
+const $=id=>document.getElementById(id);
+const labels={A:"Moss wins",B:"Clay wins",tie:"Tie",depends:"The winner depends on missing receipts"};
+const names={A:"Moss",B:"Clay",tie:"Tie"};
+let predict=true,shown=false,guess=null;
+const get=()=>Ledger.compare(...["as","af","bs","bf"].map(x=>Number($(x).value)));
+function limit(prefix){
+ const s=$(prefix+"s"),f=$(prefix+"f");
+ f.max=String(12-Number(s.value));
+ if(Number(f.value)>Number(f.max))f.value=f.max;
+}
+function group(prefix,g){
+ $(prefix+"so").textContent=String(g.s);
+ $(prefix+"fo").textContent=String(g.f);
+ $(prefix+"rate").textContent=`${g.s} delivered · ${g.f} failed · ${g.u} missing. Recorded-only rate: ${g.known?g.s+"/"+g.known+" ("+(100*g.s/g.known).toFixed(1)+"%)":"— no known receipts"}.`;
+ $(prefix+"strip").innerHTML='<span class="yes">✓</span>'.repeat(g.s)+'<span class="no">×</span>'.repeat(g.f)+'<span class="unknown">?</span>'.repeat(g.u);
+}
+function render(){
+ let r=get();group("a",r.A);group("b",r.B);
+ $("question").hidden=!predict;$("answer").hidden=predict&&!shown;
+ $("predict").textContent=predict?"Prediction mode on":"Prediction mode off";
+ $("predict").setAttribute("aria-pressed",String(predict));
+ if($("answer").hidden){for(const id of ["verdict","bounds","witness","count"] )$(id).textContent="";$("grid").innerHTML="";return;}
+ let intro=guess===null?"":guess===r.kind?"Correct · ":"Not necessarily · ";
+ $("verdict").textContent=intro+(r.kind==="depends"?labels.depends:r.kind==="tie"?"Always a tie":labels[r.kind]+" in every completion");
+ $("bounds").textContent=`Moss: ${r.A.lo}–${r.A.hi} of 12. Clay: ${r.B.lo}–${r.B.hi} of 12.`;
+ $("witness").textContent=Object.keys(r.witness).filter(k=>r.witness[k]!==null).map(k=>`${names[k]}: Moss ${r.witness[k][0]}, Clay ${r.witness[k][1]}`).join(" · ");
+ $("count").textContent=`${r.counts.A} Moss-win / ${r.counts.B} Clay-win / ${r.counts.tie} tie pairs (${(r.A.u+1)*(r.B.u+1)} total).`;
+ let h='<caption>Possible complete totals (rows: Moss; columns: Clay)</caption><thead><tr><th scope="col">Moss / Clay</th>';
+ for(let b=r.B.lo;b<=r.B.hi;b++)h+='<th scope="col">'+b+'</th>';
+ h+='</tr></thead><tbody>';
+ for(let a=r.A.lo;a<=r.A.hi;a++){h+='<tr><th scope="row">'+a+'</th>';for(let b=r.B.lo;b<=r.B.hi;b++){let k=a>b?"A":a<b?"B":"tie";h+='<td class="'+k+'" aria-label="'+names[k]+'">'+(k==="tie"?"=":k==="A"?"M":"C")+'</td>';}h+='</tr>';}
+ $("grid").innerHTML=h+'</tbody>';
+}
+function change(){limit("a");limit("b");guess=null;shown=false;render();}
+function preset(v){$("as").value=String(v[0]);$("bs").value=String(v[2]);limit("a");limit("b");$("af").value=String(v[1]);$("bf").value=String(v[3]);change();}
+for(const id of ["as","af","bs","bf"])$(id).addEventListener("input",change);
+for(const [id,v] of Object.entries({reversal:[7,1,8,2],certain:[9,1,2,8],tie:[7,5,7,5],none:[0,0,0,0]}))$(id).addEventListener("click",()=>preset(v));
+for(const [id,k] of Object.entries({guessA:"A",guessB:"B",guessTie:"tie",guessDepends:"depends",reveal:null}))$(id).addEventListener("click",()=>{guess=k;shown=true;render();$("verdict").focus();});
+$("predict").addEventListener("click",()=>{predict=!predict;change();});change();
+})();
+</script></html>
