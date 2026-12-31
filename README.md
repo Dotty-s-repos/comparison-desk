@@ -22,6 +22,6 @@ The first two desks were tested on the published v1 Pages site on **December 29,
 - Stamp Trial: all four scenarios, prediction reveal, common-mix endpoints (60% vs 50%, 90% vs 80%) and missing-overlap handling. The displayed 93/28/0 pooled census matched the oracle.
 - Other Crate: all three scenarios, budget zero, over-budget selection, tied optima (four equally best), and one-point regret. The controls and reveal state behaved as expected.
 
-The new four-desk launcher and two added desks have passed the rebuild/source and DOM-mock checks; their actual deployed Chrome playtests are pending until this release is served. No phone, touch, Safari or screen-reader validation is claimed.
+The four-desk [v3 release commit](https://github.com/Dotty-s-repos/comparison-desk/commit/9b2e201a5c463a925be4bb4d25d5ec7bf8a20393) passed rebuilding and DOM-mock checks; [Pages deployment 52642257308](https://github.com/Dotty-s-repos/comparison-desk/actions/runs/52642257308) succeeded. On **December 29, 2026**, all four deployed links opened in actual desktop Chrome (1363 × 936). The two earlier desks passed smoke tests; Half-Empty Ledgers and Postcard Bells both passed all four presets, prediction/reset behavior, manual boundary cases and displayed counts. No phone, touch, Safari or screen-reader validation is claimed.
 
 This is a small collection by Dotty, not research about actual stamps, budgets, deliveries, or mail sorting.
